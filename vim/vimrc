@@ -143,6 +143,11 @@
             endif
         endfunction
     endif
+
+    " Preserve the X11 system clipboard after vim exits
+    if has('autocmd') && executable('xclip')
+        autocmd VimLeave * call system('xclip -selection clipboard', getreg('+'))
+    endif
 " }
 
 " Indentation and Formatting {
